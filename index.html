@@ -1,289 +1,864 @@
+
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<title>Street Barber | Agendamento</title>
+<title>Street barber</title>
+
 <style>
-:root{--bg:#090909;--panel:#141414;--panel2:#1c1c1c;--gold:#c5a04a;--gold2:#e0c477;--white:#f5f5f5;--muted:#aaa;--line:#2b2b2b;--red:#d9534f;--green:#4caf78}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#222 0,#0b0b0b 48%,#050505 100%);color:var(--white);font-family:Inter,"Segoe UI",Arial,sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}
-.wrap{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:28px 0 70px}
-header{text-align:center;padding:20px 0 28px}
-.brand{font-size:clamp(30px,6vw,48px);font-weight:900;letter-spacing:4px;color:var(--gold2);margin:0;text-shadow:0 3px 24px #c5a04a30}
-.brandline{width:100px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px auto}
-.subtitle{color:var(--muted);margin:0;letter-spacing:2px;text-transform:uppercase;font-size:12px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
-.panel{background:linear-gradient(145deg,#191919,#101010);border:1px solid #ffffff12;border-radius:18px;padding:25px;box-shadow:0 18px 55px #0008}
-h2{font-size:20px;margin:0 0 20px;color:var(--gold2)}
-h3{font-size:15px;margin:0 0 12px}
-.field{margin-bottom:16px}
-label{display:block;color:#d5d5d5;font-size:13px;margin-bottom:7px}
-input,select{width:100%;background:#090909;color:white;border:1px solid #333;border-radius:10px;padding:13px 14px;outline:none}
-input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c5a04a18}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 18px}
-.service{border:1px solid #333;background:#101010;border-radius:12px;padding:13px;text-align:left;color:white;transition:.18s}
-.service strong{display:block;font-size:13px;line-height:1.35}
-.service span{display:block;color:var(--gold2);font-weight:800;margin-top:7px}
-.service.selected{border-color:var(--gold);background:#c5a04a12;box-shadow:inset 0 0 0 1px #c5a04a55}
-.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:8px}
-.slot{background:#202020;border:1px solid #333;color:white;border-radius:9px;padding:11px 4px;font-weight:700}
-.slot:hover:not(:disabled),.slot.selected{border-color:var(--gold);background:var(--gold);color:#111}
-.slot.busy{background:#292929;color:#777;text-decoration:line-through}
-.primary{width:100%;border:0;border-radius:11px;padding:15px 18px;background:linear-gradient(120deg,#a77d2c,var(--gold2));color:#111;font-weight:900;letter-spacing:.3px;margin-top:10px}
-.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.secondary{border:1px solid #444;border-radius:9px;background:#222;color:white;padding:10px 13px}
-.gold{color:var(--gold2)}
-.muted{color:var(--muted);font-size:13px;line-height:1.6}
-.info{border-top:1px solid var(--line);padding-top:17px;margin-top:18px}
-.info p{margin:5px 0;color:#bbb;font-size:13px}
-.notice{padding:12px;border-radius:10px;background:#c5a04a12;border:1px solid #c5a04a35;color:#e5d3a7;font-size:12px;line-height:1.5;margin-top:14px}
-.hidden{display:none!important}
-.admin-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
-.admin-top h2{margin:0}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
-.stat{background:#101010;border:1px solid #2b2b2b;border-radius:13px;padding:15px}
-.stat small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
-.stat strong{display:block;font-size:25px;margin-top:7px;color:var(--gold2)}
-.toolbar{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin-bottom:15px}
-.booking{border:1px solid #303030;background:#101010;border-radius:12px;padding:15px;margin-top:10px}
-.booking-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.booking p{margin:7px 0;color:#bbb;font-size:13px;line-height:1.5}
-.status{display:inline-block;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;background:#c5a04a20;color:var(--gold2)}
-.status.concluido{background:#4caf7820;color:#80d5a2}
-.status.cancelado{background:#d9534f20;color:#ff8b85}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.actions button{padding:8px 10px;font-size:12px}
-.danger{background:#351817;border:1px solid #71302d;color:#ffaaa5}
-.empty{padding:24px;text-align:center;color:#999;border:1px dashed #444;border-radius:12px}
-footer{text-align:center;color:#666;font-size:11px;margin-top:26px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.wrap{width:min(100% - 20px,1120px);padding-top:12px}.panel{padding:18px}.grid2{grid-template-columns:1fr}.services{grid-template-columns:1fr 1fr}.slots{grid-template-columns:repeat(3,1fr)}.toolbar{grid-template-columns:1fr}.brand{letter-spacing:2px}}
+*{
+box-sizing:border-box;
+}
+
+body{
+font-family:'Segoe UI',Arial,sans-serif;
+background:linear-gradient(135deg,#0f0f0f,#1a1a1a,#000);
+color:white;
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+.container{
+background:rgba(20,20,20,0.95);
+padding:35px;
+border-radius:18px;
+width:400px;
+box-shadow:0 0 40px rgba(255,0,0,0.35);
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,0.05);
+}
+
+h1{
+text-align:center;
+color:#ff2b2b;
+margin-bottom:4px;
+letter-spacing:2px;
+text-shadow:0 0 5px #ff0000,0 0 10px #ff0000,0 0 20px #ff0000;
+}
+
+label{
+font-size:13px;
+color:#ccc;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:6px;
+margin-bottom:16px;
+border-radius:8px;
+border:none;
+background:#111;
+color:white;
+font-size:14px;
+transition:0.2s;
+}
+
+input:focus,select:focus{
+outline:none;
+box-shadow:0 0 10px rgba(255,0,0,0.7);
+background:#151515;
+}
+
+button{
+width:100%;
+padding:13px;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+margin-top:6px;
+color:white;
+font-size:14px;
+background:linear-gradient(45deg,#ff0000,#b30000);
+transition:0.2s;
+}
+
+button:hover{
+transform:scale(1.03);
+box-shadow:0 0 15px rgba(255,0,0,0.6);
+}
+
+.whatsapp{
+background:linear-gradient(45deg,#ff2b2b,#8b0000);
+}
+
+.agendamentos{
+margin-top:25px;
+}
+
+.item{
+background:#111;
+padding:15px;
+border-radius:10px;
+margin-top:12px;
+border-left:4px solid #ff2b2b;
+font-size:14px;
+line-height:1.5;
+box-shadow:0 0 10px rgba(0,0,0,0.6);
+}
+
+.cancelar{
+background:#ff3b3b;
+margin-top:10px;
+}
+
+.cancelar:hover{
+background:#d40000;
+}
+
+.excluir-antigos{
+background:linear-gradient(45deg,#555,#333);
+margin-bottom:15px;
+}
+
+.excluir-antigos:hover{
+background:#444;
+}
+
+.horarios{
+margin-top:25px;
+font-size:13px;
+color:#bbb;
+text-align:center;
+line-height:1.6;
+}
+
+.topo{
+text-align:center;
+margin-bottom:20px;
+}
+
+.sub{
+font-size:13px;
+color:#aaa;
+margin-top:12px;
+margin-bottom:15px;
+}
+
+.linha{
+width:80px;
+height:3px;
+margin:2px auto 6px auto;
+border-radius:10px;
+background:linear-gradient(90deg,transparent,#ff2b2b,transparent);
+animation:brilho 2s linear infinite;
+}
+
+@keyframes brilho{
+0%{transform:scaleX(0.6);opacity:0.6;}
+50%{transform:scaleX(1);opacity:1;}
+100%{transform:scaleX(0.6);opacity:0.6;}
+}
+
+.icone{
+font-size:20px;
+text-align:center;
+margin:2px 0;
+filter:drop-shadow(0 0 6px red);
+}
+
+.credito{
+position:fixed;
+bottom:10px;
+right:15px;
+font-size:12px;
+color:#888;
+opacity:0.7;
+font-family:Arial;
+}
+
+.credito:hover{
+opacity:1;
+color:#ff2b2b;
+}
+
+.horario-btn{
+padding:10px;
+margin:5px;
+border-radius:8px;
+border:none;
+background:#222;
+color:white;
+cursor:pointer;
+}
+
+.horario-btn:hover{
+background:#ff2b2b;
+}
+
+.ocupado{
+background:#555;
+cursor:not-allowed;
+}
 </style>
 </head>
+
 <body>
-<div class="wrap">
-<header>
-  <p class="subtitle">Estilo • Precisão • Personalidade</p>
-  <h1 class="brand">STREET BARBER</h1>
-  <div class="brandline"></div>
-  <p class="subtitle">Seu próximo corte começa aqui</p>
-</header>
 
-<main id="clientView" class="layout">
-  <section class="panel">
-    <h2>Agende seu horário</h2>
-    <div class="field"><label for="nome">Seu nome</label><input id="nome" type="text" maxlength="80" placeholder="Como podemos te chamar?" autocomplete="name"></div>
-    <div class="field">
-      <label>Escolha o serviço</label>
-      <div id="services" class="services"></div>
-    </div>
-    <div class="grid2">
-      <div class="field"><label for="barbeiro">Barbeiro</label><select id="barbeiro"><option value="Matheus">Matheus</option></select></div>
-      <div class="field"><label for="data">Data</label><input id="data" type="date"></div>
-    </div>
-    <div class="field">
-      <label>Horários disponíveis</label>
-      <div id="slots" class="slots"><p class="muted">Selecione uma data para consultar os horários.</p></div>
-    </div>
-    <button id="bookBtn" class="primary">CONFIRMAR AGENDAMENTO PELO WHATSAPP</button>
-    <div class="notice">Seu horário é reservado no sistema antes da abertura do WhatsApp. A confirmação final da conversa acontece diretamente com a barbearia.</div>
-  </section>
-  <aside class="panel">
-    <h2>Street Barber</h2>
-    <p class="muted">Atendimento com qualidade, estilo e atenção aos detalhes. Escolha seu serviço e reserve seu momento.</p>
-    <div class="info">
-      <h3 class="gold">Funcionamento</h3>
-      <p>Terça a sexta: 9h às 19h</p>
-      <p>Sábado: 9h às 16h</p>
-      <p>Domingo e segunda: fechado</p>
-    </div>
-    <div class="info">
-      <h3 class="gold">Endereço e contato</h3>
-      <p>Consulte a barbearia pelo WhatsApp para informações de localização.</p>
-    </div>
-    <div class="info"><button class="secondary" id="adminAccess">Acesso do barbeiro</button></div>
-  </aside>
-</main>
+<div class="credito">© 2026 • Feito por Mota</div>
 
-<section id="adminView" class="panel hidden">
-  <div class="admin-top">
-    <div><h2>Painel administrativo</h2><p class="muted" style="margin:5px 0 0">Gestão de agenda e atendimentos</p></div>
-    <button class="secondary" id="logoutBtn">Sair do painel</button>
-  </div>
-  <div class="stats">
-    <div class="stat"><small>Agendamentos hoje</small><strong id="statToday">0</strong></div>
-    <div class="stat"><small>Pendentes</small><strong id="statPending">0</strong></div>
-    <div class="stat"><small>Concluídos</small><strong id="statDone">0</strong></div>
-    <div class="stat"><small>Receita concluída</small><strong id="statRevenue">R$ 0</strong></div>
-  </div>
-  <div class="toolbar">
-    <input id="searchBookings" type="search" placeholder="Buscar cliente ou serviço">
-    <input id="filterDate" type="date" aria-label="Filtrar por data">
-    <select id="filterStatus"><option value="todos">Todos os status</option><option value="pendente">Pendente</option><option value="concluido">Concluído</option><option value="cancelado">Cancelado</option></select>
-  </div>
-  <div id="bookingsList"><div class="empty">Carregando agendamentos...</div></div>
-</section>
-<footer>© 2026 Street Barber • Desenvolvido por Mota</footer>
+<div class="container">
+
+<div class="topo">
+<h1 onclick="segredoBarbeiro()">STREET BARBER</h1>
+<div class="icone">💈</div>
+<div class="linha"></div>
+<p class="sub">Agende seu horário</p>
+</div>
+
+<label>Nome</label>
+<input type="text" id="nome">
+
+<label>Serviço</label>
+<select id="servico">
+<option>Corte - R$40</option>
+<option>Barba - R$35</option>
+<option>Penteado - R$20</option>
+<option>Corte + Sobrancelha - R$45</option>
+<option>Corte + Barba - R$60</option>
+<option>Corte e Barba Expressa - R$50</option>
+<option>Corte + Pigmentação - R$50</option>
+<option>Corte + Alisamento - R$65</option>
+<option>Corte + Luzes - R$80</option>
+<option>Corte + Progressiva - R$100</option>
+<option>Corte + Nevou - R$150</option>
+</select>
+
+<label>Barbeiro</label>
+<select id="barbeiro">
+<option>Matheus</option>
+</select>
+
+<label>Data</label>
+<input type="date" id="data">
+
+<label>Horário</label>
+<div id="hora"></div>
+
+<button class="whatsapp" onclick="agendar()">Agendar e confirmar no WhatsApp</button>
+
+<div class="agendamentos" id="lista" style="display:none"></div>
+
+<button id="sairBarbeiro" onclick="sairBarbeiro()" style="display:none;">
+Sair do modo barbeiro
+</button>
+
+<div class="horarios">
+<b>Horários de funcionamento:</b><br>
+Terça a sexta: 9h às 19h<br>
+Sábado: 9h às 16h
+</div>
+
 </div>
 
 <script type="module">
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, collection, doc, getDocs, runTransaction, updateDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+import {
+getAuth,
+signInWithEmailAndPassword,
+signOut
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+import {
+getFirestore,
+collection,
+addDoc,
+getDocs,
+deleteDoc,
+doc,
+runTransaction
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDGitiusddB0lTMbF05pLWeGtqvYkmwAbk",
-  authDomain: "street-barber-34a37.firebaseapp.com",
-  projectId: "street-barber-34a37",
-  storageBucket: "street-barber-34a37.firebasestorage.app",
-  messagingSenderId: "785996344727",
-  appId: "1:785996344727:web:9fc92c13c00d78964868d2",
-  measurementId: "G-2M2BM2Q353"
+apiKey: "AIzaSyDGitiusddB0lTMbF05pLWeGtqvYkmwAbk",
+authDomain: "street-barber-34a37.firebaseapp.com",
+projectId: "street-barber-34a37",
+storageBucket: "street-barber-34a37.firebasestorage.app",
+messagingSenderId: "785996344727",
+appId: "1:785996344727:web:9fc92c13c00d78964868d2",
+measurementId: "G-2M2BM2Q353"
 };
-const ADMIN_UID = "tqS4bGtqAiWCJzp2n1SoFaqcLzF3";
-const WHATSAPP_NUMBER = "5519991365137";
-const SERVICES = [
-  ["Corte",40],["Barba",35],["Penteado",20],["Corte + Sobrancelha",45],
-  ["Corte + Barba",60],["Corte e Barba Expressa",50],["Corte + Pigmentação",50],
-  ["Corte + Alisamento",65],["Corte + Luzes",80],["Corte + Progressiva",100],["Corte + Nevou",150]
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+function dataLocal(dias = 0){
+const data = new Date();
+data.setDate(data.getDate() + dias);
+
+const ano = data.getFullYear();
+const mes = String(data.getMonth() + 1).padStart(2,"0");
+const dia = String(data.getDate()).padStart(2,"0");
+
+return `${ano}-${mes}-${dia}`;
+}
+
+document.getElementById("data").min = dataLocal(1);
+
+let cliquesTitulo = 0;
+let numeroWhatsapp = "5519991365137";
+let modoBarbeiro = false;
+let ultimoAgendamento = "";
+let carregandoAgendamentos = false;
+let excluindoAgendamentos = false;
+
+
+// VERIFICA SE O AGENDAMENTO PASSOU HÁ PELO MENOS 1 HORA
+
+function agendamentoPassouUmaHora(a){
+
+if(!a.data || !a.hora) return false;
+
+const [ano,mes,dia] = a.data.split("-").map(Number);
+const [hora,minuto] = a.hora.split(":").map(Number);
+
+if(
+!ano || !mes || !dia ||
+Number.isNaN(hora) ||
+Number.isNaN(minuto) ||
+hora < 0 || hora > 23 ||
+minuto < 0 || minuto > 59
+){
+return false;
+}
+
+const dataAgendamento = new Date(
+ano,
+mes - 1,
+dia,
+hora,
+minuto
+);
+
+if(Number.isNaN(dataAgendamento.getTime())) return false;
+
+const limite = Date.now() - (1 * 60 * 60 * 1000);
+
+return dataAgendamento.getTime() <= limite;
+
+}
+
+
+// MOSTRAR AGENDAMENTOS EM ORDEM DE DATA E HORÁRIO
+
+async function mostrarAgendamentos(){
+
+if(carregandoAgendamentos || !modoBarbeiro) return;
+
+carregandoAgendamentos = true;
+
+try{
+
+const lista = document.getElementById("lista");
+
+const querySnapshot = await getDocs(collection(db,"agendamentos"));
+
+lista.innerHTML = "";
+
+// BOTÃO PARA EXCLUIR AGENDAMENTOS COM MAIS DE 1 HORA DE ATRASO
+
+let botaoExcluir = document.createElement("button");
+
+botaoExcluir.className = "excluir-antigos";
+botaoExcluir.textContent = "🗑️ Excluir agendamentos anteriores";
+botaoExcluir.onclick = window.excluirAgendamentosAntigos;
+
+lista.appendChild(botaoExcluir);
+
+
+// ORGANIZA OS AGENDAMENTOS POR DATA E HORÁRIO
+
+const agendamentosOrdenados = querySnapshot.docs
+.map(docSnap => ({
+id:docSnap.id,
+...docSnap.data()
+}))
+.sort((a,b) => {
+
+const dataHoraA = `${a.data} ${a.hora}`;
+const dataHoraB = `${b.data} ${b.hora}`;
+
+return dataHoraA.localeCompare(dataHoraB);
+
+});
+
+agendamentosOrdenados.forEach((a)=>{
+
+let id = a.id;
+
+let item = document.createElement("div");
+
+item.className = "item";
+
+item.innerHTML = `
+<b>${a.nome}</b><br>
+Serviço: ${a.servico}<br>
+Barbeiro: ${a.barbeiro}<br>
+📅 ${a.data.split("-").reverse().join("/")} às ${a.hora}
+<br>
+<button class="cancelar" onclick="remover('${id}')">Cancelar</button>
+`;
+
+lista.appendChild(item);
+
+});
+
+}catch(error){
+
+console.error("Erro ao carregar agendamentos:",error);
+
+}finally{
+
+carregandoAgendamentos = false;
+
+}
+
+}
+
+setInterval(mostrarAgendamentos,100000);
+
+
+// EXCLUIR AGENDAMENTOS COM MAIS DE 1 HORA DE ATRASO
+
+window.excluirAgendamentosAntigos = async function(){
+
+if(!modoBarbeiro || excluindoAgendamentos) return;
+
+excluindoAgendamentos = true;
+
+try{
+
+const querySnapshot = await getDocs(collection(db,"agendamentos"));
+
+const antigos = querySnapshot.docs.filter(docSnap => {
+
+const a = docSnap.data();
+
+return agendamentoPassouUmaHora(a);
+
+});
+
+if(antigos.length === 0){
+
+alert("Não existem agendamentos com mais de 1 hora de atraso.");
+
+return;
+
+}
+
+const confirmar = confirm(
+`Foram encontrados ${antigos.length} agendamento(s) com horário já encerrado há mais de 1 hora.\n\nDeseja excluir esses agendamentos?\n\nEssa ação não poderá ser desfeita.`
+);
+
+if(!confirmar) return;
+
+await Promise.all(
+
+antigos.map(docSnap => {
+
+return deleteDoc(doc(db,"agendamentos",docSnap.id));
+
+})
+
+);
+
+alert(`${antigos.length} agendamento(s) excluído(s) com sucesso!`);
+
+await mostrarAgendamentos();
+
+}catch(error){
+
+console.error("Erro ao excluir agendamentos antigos:",error);
+
+alert("Não foi possível excluir os agendamentos.");
+
+}finally{
+
+excluindoAgendamentos = false;
+
+}
+
+};
+
+
+// SELEÇÃO DE DATA E HORÁRIOS
+
+document.getElementById("data").addEventListener("change",async function(){
+
+let hoje = dataLocal();
+
+const horaSelect = document.getElementById("hora");
+
+horaSelect.innerHTML = "";
+horaSelect.dataset.hora = "";
+
+// CORREÇÃO DO IPHONE:
+// NÃO VALIDA ENQUANTO O CAMPO DE DATA ESTIVER VAZIO.
+
+if(!this.value){
+return;
+}
+
+if(this.value <= hoje){
+return;
+}
+
+let [ano,mes,dia] = this.value.split("-").map(Number);
+let dataSelecionada = new Date(ano,mes-1,dia);
+let diaSemana = dataSelecionada.getDay();
+
+if(diaSemana === 0 || diaSemana === 1){
+alert("Não atendemos aos domingos e segundas.");
+this.value = "";
+return;
+}
+
+let horarios = [];
+
+if(diaSemana >= 2 && diaSemana <= 5){
+horarios = [
+"09:00","10:00","11:00","12:00",
+"13:00","14:00","15:00","16:00",
+"17:00","18:00","19:00"
 ];
-const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
-const $ = id => document.getElementById(id);
-let selectedService = SERVICES[0], selectedHour = "", allBookings = [], adminMode = false;
-
-function localDate(offset=0){const d=new Date();d.setDate(d.getDate()+offset);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
-function money(n){return Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
-function safeText(value){return String(value??"");}
-function renderServices(){
-  $("services").replaceChildren();
-  SERVICES.forEach(([name,price],i)=>{
-    const b=document.createElement("button");b.type="button";b.className="service"+(i===0?" selected":"");
-    const title=document.createElement("strong");title.textContent=name;
-    const val=document.createElement("span");val.textContent=money(price);
-    b.append(title,val);b.addEventListener("click",()=>{selectedService=[name,price];document.querySelectorAll(".service").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");});
-    $("services").append(b);
-  });
+}else if(diaSemana === 6){
+horarios = [
+"09:00","10:00","11:00","12:00",
+"13:00","14:00","15:00","16:00"
+];
 }
-renderServices();
-$("data").min=localDate(1);
 
-function slotsForDate(date){
-  const d=new Date(`${date}T12:00:00`), weekday=d.getDay();
-  if(weekday===0||weekday===1)return [];
-  if(weekday>=2&&weekday<=5)return ["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00"];
-  if(weekday===6)return ["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00"];
-  return [];
-}
-function dateTimePassed(date,hour){return new Date(`${date}T${hour}:00`).getTime()<=Date.now();}
-async function loadBusySlots(){
-  selectedHour="";$("slots").replaceChildren();
-  const date=$("data").value;if(!date){$("slots").textContent="Selecione uma data para consultar os horários.";return;}
-  if(date<=localDate()){alert("Escolha uma data futura.");$("data").value="";return;}
-  const weekday=new Date(`${date}T12:00:00`).getDay();
-  if(weekday===0||weekday===1){alert("Não atendemos aos domingos e segundas.");$("data").value="";return;}
-  $("slots").textContent="Consultando disponibilidade...";
-  try{
-    const snap=await getDocs(collection(db,"agendamentos"));
-    const busy=new Set(snap.docs.map(x=>x.data()).filter(a=>a.data===date&&a.barbeiro===$("barbeiro").value&&a.status!=="cancelado").map(a=>a.hora));
-    $("slots").replaceChildren();
-    slotsForDate(date).forEach(hour=>{
-      const b=document.createElement("button");b.type="button";b.className="slot";b.textContent=hour;
-      if(busy.has(hour)){b.disabled=true;b.classList.add("busy");b.title="Horário ocupado";}
-      else if(dateTimePassed(date,hour)){b.disabled=true;b.classList.add("busy");b.title="Horário encerrado";}
-      else b.addEventListener("click",()=>{selectedHour=hour;document.querySelectorAll(".slot").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");});
-      $("slots").append(b);
-    });
-    if(!$("slots").children.length)$("slots").textContent="Não há horários disponíveis para esta data.";
-  }catch(e){console.error(e);$("slots").textContent="Não foi possível consultar os horários. Tente novamente.";}
-}
-$("data").addEventListener("change",loadBusySlots);
-$("barbeiro").addEventListener("change",()=>{if($("data").value)loadBusySlots();});
+try{
 
-$("bookBtn").addEventListener("click",async()=>{
-  const name=$("nome").value.trim(),date=$("data").value,barber=$("barbeiro").value,hour=selectedHour;
-  if(name.length<2){alert("Informe seu nome.");$("nome").focus();return;}
-  if(!date||!hour){alert("Selecione uma data e um horário disponível.");return;}
-  if(date<=localDate()||dateTimePassed(date,hour)){alert("Esse horário não está mais disponível.");await loadBusySlots();return;}
-  const [service,price]=selectedService,docId=`${date}_${hour.replace(":","-")}_${barber}`;
-  $("bookBtn").disabled=true;$("bookBtn").textContent="RESERVANDO...";
-  try{
-    const ref=doc(db,"agendamentos",docId);
-    const reserved=await runTransaction(db,async tx=>{
-      const existing=await tx.get(ref);
-      if(existing.exists()&&existing.data().status!=="cancelado")return false;
-      tx.set(ref,{nome:name,servico:`${service} - ${money(price)}`,preco:price,barbeiro:barber,data:date,hora,status:"pendente",criadoEm:new Date().toISOString()});
-      return true;
-    });
-    if(!reserved){alert("Esse horário acabou de ser reservado. Escolha outro.");await loadBusySlots();return;}
-    const dateBR=date.split("-").reverse().join("/");
-    const msg=`💈 *STREET BARBER*\n\n✅ *Solicitação de agendamento*\n\n👤 Cliente: ${name}\n✂️ Serviço: ${service}\n💰 Valor: ${money(price)}\n👨 Barbeiro: ${barber}\n📅 Data: ${dateBR}\n⏰ Horário: ${hour}\n\nAté breve!`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
-    alert("Horário reservado! Enviamos os detalhes para o WhatsApp.");
-    $("nome").value="";$("data").value="";$("slots").textContent="Selecione uma data para consultar os horários.";selectedHour="";
-  }catch(e){console.error(e);alert("Não foi possível concluir o agendamento. Verifique sua conexão e tente novamente.");}
-  finally{$("bookBtn").disabled=false;$("bookBtn").textContent="CONFIRMAR AGENDAMENTO PELO WHATSAPP";}
+const querySnapshot = await getDocs(collection(db,"agendamentos"));
+
+let horariosOcupados = [];
+
+querySnapshot.forEach((docSnap)=>{
+
+let a = docSnap.data();
+
+if(a.data === this.value &&
+a.barbeiro === document.getElementById("barbeiro").value){
+
+horariosOcupados.push(a.hora);
+
+}
+
 });
 
-$("adminAccess").addEventListener("click",async()=>{
-  const email=prompt("E-mail do barbeiro:");if(!email)return;
-  const password=prompt("Senha:");if(!password)return;
-  try{const credential=await signInWithEmailAndPassword(auth,email.trim(),password);if(credential.user.uid!==ADMIN_UID){await signOut(auth);alert("Usuário sem autorização.");return;}showAdmin();}
-  catch(e){console.error(e);alert("Não foi possível entrar. Confira o e-mail e a senha.");}
-});
-function showAdmin(){adminMode=true;$("clientView").classList.add("hidden");$("adminView").classList.remove("hidden");loadAdminBookings();}
-$("logoutBtn").addEventListener("click",async()=>{await signOut(auth);adminMode=false;$("adminView").classList.add("hidden");$("clientView").classList.remove("hidden");});
-onAuthStateChanged(auth,user=>{if(user&&user.uid===ADMIN_UID)showAdmin();else if(adminMode){adminMode=false;$("adminView").classList.add("hidden");$("clientView").classList.remove("hidden");}});
+horarios.forEach(h=>{
 
-async function loadAdminBookings(){
-  if(!adminMode)return;
-  $("bookingsList").innerHTML='<div class="empty">Atualizando agenda...</div>';
-  try{
-    const snap=await getDocs(query(collection(db,"agendamentos"),orderBy("data","asc")));
-    allBookings=snap.docs.map(d=>({id:d.id,...d.data(),status:d.data().status||"pendente"}));
-    updateStats();renderBookings();
-  }catch(e){console.error(e);$("bookingsList").innerHTML='<div class="empty">Erro ao carregar agenda. Verifique as regras e índices do Firestore.</div>';}
+let btn = document.createElement("button");
+
+btn.textContent = h;
+btn.className = "horario-btn";
+
+if(horariosOcupados.includes(h)){
+
+btn.classList.add("ocupado");
+btn.disabled = true;
+
+}else{
+
+btn.onclick = function(){
+
+horaSelect.dataset.hora = h;
+
+document.querySelectorAll(".horario-btn").forEach(b=>{
+b.style.background = "#222";
+});
+
+btn.style.background = "#ff2b2b";
+
+};
+
 }
-function updateStats(){
-  const today=localDate(),active=allBookings.filter(a=>a.status!=="cancelado");
-  $("statToday").textContent=active.filter(a=>a.data===today).length;
-  $("statPending").textContent=active.filter(a=>a.status==="pendente").length;
-  const done=allBookings.filter(a=>a.status==="concluido");
-  $("statDone").textContent=done.length;
-  $("statRevenue").textContent=money(done.reduce((sum,a)=>sum+Number(a.preco||priceFromService(a.servico)),0));
+
+horaSelect.appendChild(btn);
+
+});
+
+}catch(error){
+
+console.error("Erro ao consultar horários:",error);
+alert("Não foi possível carregar os horários. Tente novamente.");
+
 }
-function priceFromService(s){const m=String(s||"").match(/R\$\s*([\d.,]+)/);return m?Number(m[1].replace(".","").replace(",",".")):0;}
-function renderBookings(){
-  const term=$("searchBookings").value.trim().toLowerCase(),date=$("filterDate").value,status=$("filterStatus").value;
-  const rows=allBookings.filter(a=>(!term||`${a.nome} ${a.servico} ${a.barbeiro}`.toLowerCase().includes(term))&&(!date||a.data===date)&&(status==="todos"||a.status===status));
-  $("bookingsList").replaceChildren();
-  if(!rows.length){$("bookingsList").innerHTML='<div class="empty">Nenhum agendamento encontrado com esses filtros.</div>';return;}
-  rows.forEach(a=>{
-    const card=document.createElement("article");card.className="booking";
-    const head=document.createElement("div");head.className="booking-head";
-    const name=document.createElement("strong");name.textContent=a.nome||"Cliente";
-    const badge=document.createElement("span");badge.className="status "+a.status;badge.textContent=a.status;
-    head.append(name,badge);card.append(head);
-    const details=document.createElement("p");details.textContent=`${a.servico||"Serviço não informado"} • ${a.barbeiro||"Barbeiro"}\n${(a.data||"").split("-").reverse().join("/")} às ${a.hora||"--:--"}`;
-    details.style.whiteSpace="pre-line";card.append(details);
-    const actions=document.createElement("div");actions.className="actions";
-    if(a.status!=="concluido"&&a.status!=="cancelado"){const done=document.createElement("button");done.className="secondary";done.textContent="Marcar concluído";done.addEventListener("click",()=>changeStatus(a.id,"concluido"));actions.append(done);}
-    if(a.status!=="cancelado"){const cancel=document.createElement("button");cancel.className="secondary danger";cancel.textContent="Cancelar";cancel.addEventListener("click",()=>changeStatus(a.id,"cancelado"));actions.append(cancel);}
-    if(a.status==="cancelado"){const restore=document.createElement("button");restore.className="secondary";restore.textContent="Reativar";restore.addEventListener("click",()=>changeStatus(a.id,"pendente"));actions.append(restore);}
-    card.append(actions);$("bookingsList").append(card);
-  });
+
+});
+
+
+// AGENDAR
+
+window.agendar = async function(){
+
+let nome = document.getElementById("nome").value;
+let servico = document.getElementById("servico").value;
+let barbeiro = document.getElementById("barbeiro").value;
+let data = document.getElementById("data").value;
+let hora = document.getElementById("hora").dataset.hora;
+let hoje = dataLocal();
+
+if(!data || data <= hoje){
+alert("Agendamentos apenas para dias futuros.");
+return;
 }
-async function changeStatus(id,status){
-  if(!confirm(`Alterar o status deste agendamento para "${status}"?`))return;
-  try{await updateDoc(doc(db,"agendamentos",id),{status,atualizadoEm:new Date().toISOString()});await loadAdminBookings();}
-  catch(e){console.error(e);alert("Não foi possível atualizar o agendamento.");}
+
+let [ano,mes,dia] = data.split("-").map(Number);
+let diaSemana = new Date(ano,mes-1,dia).getDay();
+
+if(diaSemana === 0 || diaSemana === 1){
+alert("Não atendemos aos domingos e segundas.");
+return;
 }
-["searchBookings","filterDate","filterStatus"].forEach(id=>$(id).addEventListener(id==="searchBookings"?"input":"change",renderBookings));
+
+let partes = data.split("-");
+let dataFormatada = partes[2] + "/" + partes[1] + "/" + partes[0];
+
+if(!nome || !data || !hora){
+alert("Preencha todos os campos");
+return;
+}
+
+const querySnapshot = await getDocs(collection(db,"agendamentos"));
+
+let ocupado = false;
+
+querySnapshot.forEach((docSnap)=>{
+
+let a = docSnap.data();
+
+if(a.data == data &&
+a.hora == hora &&
+a.barbeiro == barbeiro){
+
+ocupado = true;
+
+}
+
+});
+
+if(ocupado){
+alert("Esse horário já foi agendado!");
+return;
+}
+
+const idHorario = `${data}_${hora.replace(":","-")}_${barbeiro}`;
+
+try{
+
+const reservado = await runTransaction(db,async(transaction)=>{
+
+const referencia = doc(db,"agendamentos",idHorario);
+
+const existente = await transaction.get(referencia);
+
+if(existente.exists()){
+return false;
+}
+
+transaction.set(referencia,{
+nome:nome,
+servico:servico,
+barbeiro:barbeiro,
+data:data,
+hora:hora
+});
+
+return true;
+
+});
+
+if(!reservado){
+alert("Esse horário acabou de ser reservado por outra pessoa!");
+return;
+}
+
+}catch(error){
+
+console.error("Erro ao reservar:",error);
+alert("Não foi possível realizar o agendamento. Tente novamente.");
+return;
+
+}
+
+ultimoAgendamento = `
+💈 *STREET BARBER*
+
+✅ *Agendamento confirmado*
+
+━━━━━━━━━━━━━━
+
+👤 *Cliente:* ${nome}
+✂️ *Serviço:* ${servico}
+👨 *Barbeiro:* ${barbeiro}
+📅 *Data:* ${dataFormatada}
+⏰ *Horário:* ${hora}
+
+━━━━━━━━━━━━━━
+
+Obrigado por agendar conosco!
+`;
+
+limparCampos();
+
+let url = "https://wa.me/" + numeroWhatsapp + "?text=" + encodeURIComponent(ultimoAgendamento);
+
+window.location.href = url;
+
+alert("Agendamento realizado!");
+
+};
+
+
+// CANCELAR AGENDAMENTO
+
+window.remover = async function(id){
+
+if(!modoBarbeiro) return;
+
+if(confirm("Cancelar agendamento?")){
+
+try{
+
+await deleteDoc(doc(db,"agendamentos",id));
+
+mostrarAgendamentos();
+
+}catch(error){
+
+console.error("Erro ao cancelar agendamento:",error);
+alert("Não foi possível cancelar o agendamento.");
+
+}
+
+}
+
+};
+
+
+// LIMPAR CAMPOS
+
+function limparCampos(){
+
+document.getElementById("nome").value = "";
+document.getElementById("data").value = "";
+document.getElementById("hora").innerHTML = "";
+document.getElementById("hora").dataset.hora = "";
+
+}
+
+
+// WHATSAPP
+
+window.enviarWhats = function(){
+
+if(ultimoAgendamento == ""){
+alert("Faça um agendamento primeiro");
+return;
+}
+
+let url = "https://wa.me/" + numeroWhatsapp + "?text=" + encodeURIComponent(ultimoAgendamento);
+
+window.location.href = url;
+
+};
+
+
+// LOGIN BARBEIRO
+
+window.loginBarbeiro = async function(){
+
+let email = prompt("Digite o e-mail do barbeiro");
+
+if(!email) return;
+
+let senha = prompt("Digite a senha do barbeiro");
+
+if(!senha) return;
+
+try{
+
+const usuario = await signInWithEmailAndPassword(auth,email,senha);
+
+if(usuario.user.uid !== "tqS4bGtqAiWCJzp2n1SoFaqcLzF3"){
+
+await signOut(auth);
+alert("Usuário sem autorização!");
+return;
+
+}
+
+modoBarbeiro = true;
+
+document.getElementById("lista").style.display = "block";
+document.getElementById("sairBarbeiro").style.display = "block";
+
+alert("Modo barbeiro ativado!");
+
+mostrarAgendamentos();
+
+}catch(error){
+
+console.error(error);
+alert("E-mail ou senha incorretos!");
+
+}
+
+};
+
+
+// SAIR DO MODO BARBEIRO
+
+window.sairBarbeiro = async function(){
+
+try{
+
+await signOut(auth);
+
+modoBarbeiro = false;
+
+document.getElementById("lista").style.display = "none";
+document.getElementById("lista").innerHTML = "";
+document.getElementById("sairBarbeiro").style.display = "none";
+
+alert("Você saiu do modo barbeiro!");
+
+}catch(error){
+
+console.error(error);
+alert("Erro ao sair do modo barbeiro.");
+
+}
+
+};
+
+
+// ACESSO AO MODO BARBEIRO
+
+window.segredoBarbeiro = function(){
+
+cliquesTitulo++;
+
+if(cliquesTitulo >= 5){
+
+cliquesTitulo = 0;
+window.loginBarbeiro();
+
+}
+
+};
+
 </script>
+
 </body>
 </html>
