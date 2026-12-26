@@ -287,7 +287,12 @@ $("adminAccess").addEventListener("click",async()=>{
     const credential=await signInWithEmailAndPassword(auth,email.trim(),password);
     if(credential.user.uid!==ADMIN_UID){await signOut(auth);alert("Usuário sem autorização.");return;}
     showAdmin();
-  }catch(e){console.error(e);alert("Não foi possível entrar. Confira o e-mail e a senha.");}
+  }catch(e){
+    console.error("Erro no login Firebase:", e);
+    const code=e.code||e.name||"erro-desconhecido";
+    const detail=e.message||"O Firebase não retornou detalhes.";
+    alert(`Falha no login: ${code}\\n${detail}`);
+  }
 });
 function showAdmin(){
   adminMode=true;$("clientView").classList.add("hidden");$("adminView").classList.remove("hidden");loadAdminBookings();
