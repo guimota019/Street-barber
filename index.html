@@ -179,6 +179,9 @@ let selectedHour = "";
 let allBookings = [];
 let adminMode = false;
 let loadingSlots = false;
+// Estado inicial explícito: visitante sempre começa na tela de agendamento.
+$("adminView").classList.add("hidden");
+$("clientView").classList.remove("hidden");
 
 function localDate(offset=0){
   const d=new Date();d.setDate(d.getDate()+offset);
@@ -301,9 +304,19 @@ $("logoutBtn").addEventListener("click",async()=>{
   try{await signOut(auth);}catch(e){console.error(e);}
   adminMode=false;$("adminView").classList.add("hidden");$("clientView").classList.remove("hidden");
 });
+// A tela pública deve ser sempre a primeira tela, mesmo que o navegador
+// tenha uma sessão administrativa persistida pelo Firebase.
 onAuthStateChanged(auth,user=>{
-  if(user&&user.uid===ADMIN_UID){if(!adminMode)showAdmin();}
-  else if(adminMode){adminMode=false;$("adminView").classList.add("hidden");$("clientView").classList.remove("hidden");}
+  if(!adminMode){
+    $("adminView").classList.add("hidden");
+    $("clientView").classList.remove("hidden");
+    return;
+  }
+  if(!user || user.uid!==ADMIN_UID){
+    adminMode=false;
+    $("adminView").classList.add("hidden");
+    $("clientView").classList.remove("hidden");
+  }
 });
 
 async function loadAdminBookings(){
