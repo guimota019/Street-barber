@@ -1,830 +1,289 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Street barber</title>
-
-
+<meta name="theme-color" content="#090909">
+<title>Street Barber | Agendamento</title>
 <style>
-:root{
-  --red:#ed1c24;
-  --red-dark:#a90008;
-  --bg:#090909;
-  --panel:#151515;
-  --panel-2:#1d1d1d;
-  --text:#f5f5f5;
-  --muted:#aaa;
-  --line:rgba(255,255,255,.09);
-}
+:root{--bg:#090909;--panel:#141414;--panel2:#1c1c1c;--gold:#c5a04a;--gold2:#e0c477;--white:#f5f5f5;--muted:#aaa;--line:#2b2b2b;--red:#d9534f;--green:#4caf78}
 *{box-sizing:border-box}
-body{
-  margin:0; min-height:100vh; padding:34px 16px 70px;
-  display:flex; justify-content:center; align-items:flex-start;
-  color:var(--text); font-family:Arial,Helvetica,sans-serif;
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(237,28,36,.15),transparent 42%),
-    linear-gradient(145deg,#101010,#050505 72%);
-}
-.container{
-  width:min(100%,760px); padding:clamp(20px,4vw,38px);
-  border:1px solid rgba(237,28,36,.22); border-radius:18px;
-  background:linear-gradient(155deg,rgba(25,25,25,.98),rgba(12,12,12,.98));
-  box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 34px rgba(237,28,36,.08);
-}
-.topo{text-align:center;margin-bottom:28px}
-.logo{
-  display:block;width:min(100%,340px);height:auto;max-height:235px;
-  object-fit:contain;margin:0 auto 14px;border-radius:8px;
-}
-h1{
-  margin:0;color:#fff;font-size:clamp(25px,5vw,34px);
-  font-weight:900;letter-spacing:2px;cursor:pointer;
-  text-shadow:0 2px 18px rgba(237,28,36,.28);
-}
-.linha{width:84px;height:3px;margin:14px auto 10px;border-radius:5px;background:var(--red)}
-.sub{margin:0;color:#c5c5c5;font-size:14px;letter-spacing:.4px}
-label{display:block;margin:17px 0 7px;color:#ddd;font-size:13px;font-weight:700}
-input,select{
-  display:block;width:100%;min-height:47px;padding:12px 13px;
-  margin:0;border:1px solid #333;border-radius:9px;outline:none;
-  background:#0b0b0b;color:#fff;font-size:14px;transition:.2s;
-}
-input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(237,28,36,.13)}
-input[type=date]{color-scheme:dark}
-select option{background:#111;color:#fff}
-button{
-  border:0;border-radius:9px;padding:13px 16px;margin-top:10px;
-  color:#fff;background:linear-gradient(120deg,#ed1c24,#a90008);
-  font-size:13px;font-weight:800;cursor:pointer;transition:transform .18s,filter .18s,box-shadow .18s;
-}
-button:hover{transform:translateY(-1px);filter:brightness(1.1);box-shadow:0 7px 20px rgba(237,28,36,.2)}
-button:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
-.whatsapp{width:100%;min-height:50px;margin-top:24px;letter-spacing:.2px}
-.horarios{
-  margin-top:26px;padding:16px;border:1px solid var(--line);border-radius:11px;
-  color:#bdbdbd;background:#101010;text-align:center;font-size:12px;line-height:1.8
-}
-.horarios b{color:#fff}
-#hora{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
-.horario-btn{min-width:76px;margin:0;padding:10px 12px;border:1px solid #393939;background:#202020}
-.horario-btn:hover{background:var(--red)}
-.horario-btn.ocupado{background:#393939;color:#888;border:1px solid #444;text-decoration:line-through}
-.agendamentos{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
-.item{
-  display:flex;justify-content:space-between;align-items:flex-start;gap:15px;
-  margin-top:11px;padding:15px;border:1px solid #292929;border-left:4px solid var(--red);
-  border-radius:10px;background:#101010;font-size:13px;line-height:1.7;overflow-wrap:anywhere
-}
-.item-info{min-width:0}
-.item b{color:#fff}
-.cancelar{flex:0 0 auto;margin:0;padding:9px 12px;background:#333;border:1px solid #555}
-.cancelar:hover{background:#b90008}
-.excluir-antigos{width:100%;margin:0 0 15px;background:#292929;border:1px solid #444}
-.excluir-antigos:hover{background:#3a3a3a}
-.admin-title{margin:3px 0 14px;color:#fff;font-size:19px;font-weight:900}
-.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 14px}
-.admin-stat{padding:13px;border:1px solid #2d2d2d;border-radius:9px;background:#171717}
-.admin-stat span{display:block;color:#aaa;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
-.admin-stat strong{display:block;margin-top:7px;color:#ff454b;font-size:20px}
-.admin-filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
-.admin-filters input{min-height:42px;font-size:12px}
-.admin-empty{padding:20px;border:1px dashed #444;border-radius:9px;color:#aaa;text-align:center;font-size:13px}
-#sairBarbeiro{width:100%;background:#292929;border:1px solid #444}
-.credito{position:fixed;right:15px;bottom:10px;color:#888;font-size:11px;opacity:.8}
-@media(max-width:560px){
-  body{padding:14px 10px 55px}
-  .container{padding:21px 16px;border-radius:14px}
-  .logo{max-width:270px;max-height:190px}
-  .admin-stats{grid-template-columns:1fr 1fr}
-  .admin-stat:last-child{grid-column:1/-1}
-  .admin-filters{grid-template-columns:1fr}
-  .item{flex-direction:column}
-  .cancelar{width:100%}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#222 0,#0b0b0b 48%,#050505 100%);color:var(--white);font-family:Inter,"Segoe UI",Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:28px 0 70px}
+header{text-align:center;padding:20px 0 28px}
+.brand{font-size:clamp(30px,6vw,48px);font-weight:900;letter-spacing:4px;color:var(--gold2);margin:0;text-shadow:0 3px 24px #c5a04a30}
+.brandline{width:100px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px auto}
+.subtitle{color:var(--muted);margin:0;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
+.panel{background:linear-gradient(145deg,#191919,#101010);border:1px solid #ffffff12;border-radius:18px;padding:25px;box-shadow:0 18px 55px #0008}
+h2{font-size:20px;margin:0 0 20px;color:var(--gold2)}
+h3{font-size:15px;margin:0 0 12px}
+.field{margin-bottom:16px}
+label{display:block;color:#d5d5d5;font-size:13px;margin-bottom:7px}
+input,select{width:100%;background:#090909;color:white;border:1px solid #333;border-radius:10px;padding:13px 14px;outline:none}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c5a04a18}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 18px}
+.service{border:1px solid #333;background:#101010;border-radius:12px;padding:13px;text-align:left;color:white;transition:.18s}
+.service strong{display:block;font-size:13px;line-height:1.35}
+.service span{display:block;color:var(--gold2);font-weight:800;margin-top:7px}
+.service.selected{border-color:var(--gold);background:#c5a04a12;box-shadow:inset 0 0 0 1px #c5a04a55}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:8px}
+.slot{background:#202020;border:1px solid #333;color:white;border-radius:9px;padding:11px 4px;font-weight:700}
+.slot:hover:not(:disabled),.slot.selected{border-color:var(--gold);background:var(--gold);color:#111}
+.slot.busy{background:#292929;color:#777;text-decoration:line-through}
+.primary{width:100%;border:0;border-radius:11px;padding:15px 18px;background:linear-gradient(120deg,#a77d2c,var(--gold2));color:#111;font-weight:900;letter-spacing:.3px;margin-top:10px}
+.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.secondary{border:1px solid #444;border-radius:9px;background:#222;color:white;padding:10px 13px}
+.gold{color:var(--gold2)}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.info{border-top:1px solid var(--line);padding-top:17px;margin-top:18px}
+.info p{margin:5px 0;color:#bbb;font-size:13px}
+.notice{padding:12px;border-radius:10px;background:#c5a04a12;border:1px solid #c5a04a35;color:#e5d3a7;font-size:12px;line-height:1.5;margin-top:14px}
+.hidden{display:none!important}
+.admin-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.admin-top h2{margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:#101010;border:1px solid #2b2b2b;border-radius:13px;padding:15px}
+.stat small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+.stat strong{display:block;font-size:25px;margin-top:7px;color:var(--gold2)}
+.toolbar{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin-bottom:15px}
+.booking{border:1px solid #303030;background:#101010;border-radius:12px;padding:15px;margin-top:10px}
+.booking-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.booking p{margin:7px 0;color:#bbb;font-size:13px;line-height:1.5}
+.status{display:inline-block;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;background:#c5a04a20;color:var(--gold2)}
+.status.concluido{background:#4caf7820;color:#80d5a2}
+.status.cancelado{background:#d9534f20;color:#ff8b85}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{padding:8px 10px;font-size:12px}
+.danger{background:#351817;border:1px solid #71302d;color:#ffaaa5}
+.empty{padding:24px;text-align:center;color:#999;border:1px dashed #444;border-radius:12px}
+footer{text-align:center;color:#666;font-size:11px;margin-top:26px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.wrap{width:min(100% - 20px,1120px);padding-top:12px}.panel{padding:18px}.grid2{grid-template-columns:1fr}.services{grid-template-columns:1fr 1fr}.slots{grid-template-columns:repeat(3,1fr)}.toolbar{grid-template-columns:1fr}.brand{letter-spacing:2px}}
 </style>
-
 </head>
-
 <body>
+<div class="wrap">
+<header>
+  <p class="subtitle">Estilo • Precisão • Personalidade</p>
+  <h1 class="brand">STREET BARBER</h1>
+  <div class="brandline"></div>
+  <p class="subtitle">Seu próximo corte começa aqui</p>
+</header>
 
-<div class="credito">© 2026 • Feito por Mota</div>
+<main id="clientView" class="layout">
+  <section class="panel">
+    <h2>Agende seu horário</h2>
+    <div class="field"><label for="nome">Seu nome</label><input id="nome" type="text" maxlength="80" placeholder="Como podemos te chamar?" autocomplete="name"></div>
+    <div class="field">
+      <label>Escolha o serviço</label>
+      <div id="services" class="services"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="barbeiro">Barbeiro</label><select id="barbeiro"><option value="Matheus">Matheus</option></select></div>
+      <div class="field"><label for="data">Data</label><input id="data" type="date"></div>
+    </div>
+    <div class="field">
+      <label>Horários disponíveis</label>
+      <div id="slots" class="slots"><p class="muted">Selecione uma data para consultar os horários.</p></div>
+    </div>
+    <button id="bookBtn" class="primary">CONFIRMAR AGENDAMENTO PELO WHATSAPP</button>
+    <div class="notice">Seu horário é reservado no sistema antes da abertura do WhatsApp. A confirmação final da conversa acontece diretamente com a barbearia.</div>
+  </section>
+  <aside class="panel">
+    <h2>Street Barber</h2>
+    <p class="muted">Atendimento com qualidade, estilo e atenção aos detalhes. Escolha seu serviço e reserve seu momento.</p>
+    <div class="info">
+      <h3 class="gold">Funcionamento</h3>
+      <p>Terça a sexta: 9h às 19h</p>
+      <p>Sábado: 9h às 16h</p>
+      <p>Domingo e segunda: fechado</p>
+    </div>
+    <div class="info">
+      <h3 class="gold">Endereço e contato</h3>
+      <p>Consulte a barbearia pelo WhatsApp para informações de localização.</p>
+    </div>
+    <div class="info"><button class="secondary" id="adminAccess">Acesso do barbeiro</button></div>
+  </aside>
+</main>
 
-<div class="container">
-
-<div class="topo">
-<img class="logo" src="data:image/webp;base64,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" alt="Logo Street Barber" onclick="segredoBarbeiro()" style="cursor:pointer">
-<h1 onclick="segredoBarbeiro()">STREET BARBER</h1>
-<div class="linha"></div>
-<p class="sub">Agende seu horário</p>
-</div>
-
-<label>Nome</label>
-<input type="text" id="nome">
-
-<label>Serviço</label>
-<select id="servico">
-<option>Corte - R$40</option>
-<option>Barba - R$35</option>
-<option>Penteado - R$20</option>
-<option>Corte + Sobrancelha - R$45</option>
-<option>Corte + Barba - R$60</option>
-<option>Corte e Barba Expressa - R$50</option>
-<option>Corte + Pigmentação - R$50</option>
-<option>Corte + Alisamento - R$65</option>
-<option>Corte + Luzes - R$80</option>
-<option>Corte + Progressiva - R$100</option>
-<option>Corte + Nevou - R$150</option>
-</select>
-
-<label>Barbeiro</label>
-<select id="barbeiro">
-<option>Matheus</option>
-</select>
-
-<label>Data</label>
-<input type="date" id="data">
-
-<label>Horário</label>
-<div id="hora"></div>
-
-<button class="whatsapp" onclick="agendar()">Agendar e confirmar no WhatsApp</button>
-
-<div class="agendamentos" id="lista" style="display:none"></div>
-
-<button id="sairBarbeiro" onclick="sairBarbeiro()" style="display:none;">
-Sair do modo barbeiro
-</button>
-
-<div class="horarios">
-<b>Horários de funcionamento:</b><br>
-Terça a sexta: 9h às 19h<br>
-Sábado: 9h às 16h
-</div>
-
+<section id="adminView" class="panel hidden">
+  <div class="admin-top">
+    <div><h2>Painel administrativo</h2><p class="muted" style="margin:5px 0 0">Gestão de agenda e atendimentos</p></div>
+    <button class="secondary" id="logoutBtn">Sair do painel</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><small>Agendamentos hoje</small><strong id="statToday">0</strong></div>
+    <div class="stat"><small>Pendentes</small><strong id="statPending">0</strong></div>
+    <div class="stat"><small>Concluídos</small><strong id="statDone">0</strong></div>
+    <div class="stat"><small>Receita concluída</small><strong id="statRevenue">R$ 0</strong></div>
+  </div>
+  <div class="toolbar">
+    <input id="searchBookings" type="search" placeholder="Buscar cliente ou serviço">
+    <input id="filterDate" type="date" aria-label="Filtrar por data">
+    <select id="filterStatus"><option value="todos">Todos os status</option><option value="pendente">Pendente</option><option value="concluido">Concluído</option><option value="cancelado">Cancelado</option></select>
+  </div>
+  <div id="bookingsList"><div class="empty">Carregando agendamentos...</div></div>
+</section>
+<footer>© 2026 Street Barber • Desenvolvido por Mota</footer>
 </div>
 
 <script type="module">
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-
-import {
-getAuth,
-signInWithEmailAndPassword,
-signOut
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-
-import {
-getFirestore,
-collection,
-addDoc,
-getDocs,
-deleteDoc,
-doc,
-runTransaction
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, doc, getDocs, runTransaction, updateDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
-apiKey: "AIzaSyDGitiusddB0lTMbF05pLWeGtqvYkmwAbk",
-authDomain: "street-barber-34a37.firebaseapp.com",
-projectId: "street-barber-34a37",
-storageBucket: "street-barber-34a37.firebasestorage.app",
-messagingSenderId: "785996344727",
-appId: "1:785996344727:web:9fc92c13c00d78964868d2",
-measurementId: "G-2M2BM2Q353"
+  apiKey: "AIzaSyDGitiusddB0lTMbF05pLWeGtqYkmwAbk",
+  authDomain: "street-barber-34a37.firebaseapp.com",
+  projectId: "street-barber-34a37",
+  storageBucket: "street-barber-34a37.firebasestorage.app",
+  messagingSenderId: "785996344727",
+  appId: "1:785996344727:web:9fc92c13c00d78964868d2",
+  measurementId: "G-2M2BM2Q353"
 };
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
-
-function dataLocal(dias = 0){
-const data = new Date();
-data.setDate(data.getDate() + dias);
-
-const ano = data.getFullYear();
-const mes = String(data.getMonth() + 1).padStart(2,"0");
-const dia = String(data.getDate()).padStart(2,"0");
-
-return `${ano}-${mes}-${dia}`;
-}
-
-document.getElementById("data").min = dataLocal(1);
-
-let cliquesTitulo = 0;
-let numeroWhatsapp = "5519991365137";
-let modoBarbeiro = false;
-let ultimoAgendamento = "";
-let carregandoAgendamentos = false;
-let excluindoAgendamentos = false;
-let agendamentosCache = [];
-
-
-// VERIFICA SE O AGENDAMENTO PASSOU HÁ PELO MENOS 1 HORA
-
-function agendamentoPassouUmaHora(a){
-
-if(!a.data || !a.hora) return false;
-
-const [ano,mes,dia] = a.data.split("-").map(Number);
-const [hora,minuto] = a.hora.split(":").map(Number);
-
-if(
-!ano || !mes || !dia ||
-Number.isNaN(hora) ||
-Number.isNaN(minuto) ||
-hora < 0 || hora > 23 ||
-minuto < 0 || minuto > 59
-){
-return false;
-}
-
-const dataAgendamento = new Date(
-ano,
-mes - 1,
-dia,
-hora,
-minuto
-);
-
-if(Number.isNaN(dataAgendamento.getTime())) return false;
-
-const limite = Date.now() - (1 * 60 * 60 * 1000);
-
-return dataAgendamento.getTime() <= limite;
-
-}
-
-
-// MOSTRAR AGENDAMENTOS EM ORDEM DE DATA E HORÁRIO
-
-function renderizarAgendamentosAdmin(){
-const lista = document.getElementById("lista");
-const busca = (document.getElementById("buscaAdmin")?.value || "").trim().toLowerCase();
-const dataFiltro = document.getElementById("filtroDataAdmin")?.value || "";
-
-const filtrados = agendamentosCache.filter(a=>{
-const texto = `${a.nome || ""} ${a.servico || ""}`.toLowerCase();
-return (!busca || texto.includes(busca)) && (!dataFiltro || a.data === dataFiltro);
-});
-
-const total = agendamentosCache.length;
-const futuros = agendamentosCache.filter(a=>{
-if(!a.data || !a.hora) return false;
-const [ano,mes,dia] = a.data.split("-").map(Number);
-const [hora,minuto] = a.hora.split(":").map(Number);
-return new Date(ano,mes-1,dia,hora,minuto).getTime() >= Date.now();
-}).length;
-
-const valorTotal = agendamentosCache.reduce((soma,a)=>{
-const match = String(a.servico || "").match(/R\$(\d+)/);
-return soma + (match ? Number(match[1]) : 0);
-},0);
-
-document.getElementById("statTotal").textContent = total;
-document.getElementById("statFuturos").textContent = futuros;
-document.getElementById("statValor").textContent = valorTotal.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
-
-lista.querySelectorAll(".item,.admin-empty").forEach(el=>el.remove());
-
-if(filtrados.length === 0){
-const vazio = document.createElement("div");
-vazio.className = "admin-empty";
-vazio.textContent = "Nenhum agendamento encontrado.";
-lista.appendChild(vazio);
-return;
-}
-
-filtrados.forEach(a=>{
-const item = document.createElement("div");
-item.className = "item";
-
-const info = document.createElement("div");
-info.className = "item-info";
-
-const nome = document.createElement("b");
-nome.textContent = a.nome || "Cliente";
-info.appendChild(nome);
-info.appendChild(document.createElement("br"));
-info.appendChild(document.createTextNode("Serviço: " + (a.servico || "")));
-info.appendChild(document.createElement("br"));
-info.appendChild(document.createTextNode("Barbeiro: " + (a.barbeiro || "")));
-info.appendChild(document.createElement("br"));
-info.appendChild(document.createTextNode("📅 " + (a.data ? a.data.split("-").reverse().join("/") : "") + " às " + (a.hora || "")));
-
-const cancelar = document.createElement("button");
-cancelar.className = "cancelar";
-cancelar.textContent = "Cancelar";
-cancelar.onclick = ()=>window.remover(a.id);
-
-item.append(info,cancelar);
-lista.appendChild(item);
-});
-}
-
-async function mostrarAgendamentos(){
-
-if(carregandoAgendamentos || !modoBarbeiro) return;
-
-carregandoAgendamentos = true;
-
-try{
-
-const lista = document.getElementById("lista");
-const querySnapshot = await getDocs(collection(db,"agendamentos"));
-
-lista.innerHTML = "";
-
-// Mantém o recurso original de excluir agendamentos antigos.
-let botaoExcluir = document.createElement("button");
-botaoExcluir.className = "excluir-antigos";
-botaoExcluir.textContent = "🗑️ Excluir agendamentos anteriores";
-botaoExcluir.onclick = window.excluirAgendamentosAntigos;
-lista.appendChild(botaoExcluir);
-
-// Novos recursos administrativos: apenas apresentação e filtros locais.
-const titulo = document.createElement("div");
-titulo.className = "admin-title";
-titulo.textContent = "Visão geral da agenda";
-lista.appendChild(titulo);
-
-const stats = document.createElement("div");
-stats.className = "admin-stats";
-stats.innerHTML = `
-<div class="admin-stat"><span>Total de reservas</span><strong id="statTotal">0</strong></div>
-<div class="admin-stat"><span>Próximos horários</span><strong id="statFuturos">0</strong></div>
-<div class="admin-stat"><span>Valor listado*</span><strong id="statValor">R$ 0</strong></div>`;
-lista.appendChild(stats);
-
-const filtros = document.createElement("div");
-filtros.className = "admin-filters";
-filtros.innerHTML = `
-<input id="buscaAdmin" type="search" placeholder="Buscar cliente ou serviço">
-<input id="filtroDataAdmin" type="date" aria-label="Filtrar por data">`;
-lista.appendChild(filtros);
-
-const agendamentosOrdenados = querySnapshot.docs
-.map(docSnap => ({
-id:docSnap.id,
-...docSnap.data()
-}))
-.sort((a,b) => {
-const dataHoraA = `${a.data} ${a.hora}`;
-const dataHoraB = `${b.data} ${b.hora}`;
-return dataHoraA.localeCompare(dataHoraB);
-});
-
-agendamentosCache = agendamentosOrdenados;
-
-document.getElementById("buscaAdmin").addEventListener("input",renderizarAgendamentosAdmin);
-document.getElementById("filtroDataAdmin").addEventListener("change",renderizarAgendamentosAdmin);
-renderizarAgendamentosAdmin();
-
-}catch(error){
-console.error("Erro ao carregar agendamentos:",error);
-}finally{
-carregandoAgendamentos = false;
-}
-}
-
-setInterval(mostrarAgendamentos,100000);
-
-
-// EXCLUIR AGENDAMENTOS COM MAIS DE 1 HORA DE ATRASO
-
-window.excluirAgendamentosAntigos = async function(){
-
-if(!modoBarbeiro || excluindoAgendamentos) return;
-
-excluindoAgendamentos = true;
-
-try{
-
-const querySnapshot = await getDocs(collection(db,"agendamentos"));
-
-const antigos = querySnapshot.docs.filter(docSnap => {
-
-const a = docSnap.data();
-
-return agendamentoPassouUmaHora(a);
-
-});
-
-if(antigos.length === 0){
-
-alert("Não existem agendamentos com mais de 1 hora de atraso.");
-
-return;
-
-}
-
-const confirmar = confirm(
-`Foram encontrados ${antigos.length} agendamento(s) com horário já encerrado há mais de 1 hora.\n\nDeseja excluir esses agendamentos?\n\nEssa ação não poderá ser desfeita.`
-);
-
-if(!confirmar) return;
-
-await Promise.all(
-
-antigos.map(docSnap => {
-
-return deleteDoc(doc(db,"agendamentos",docSnap.id));
-
-})
-
-);
-
-alert(`${antigos.length} agendamento(s) excluído(s) com sucesso!`);
-
-await mostrarAgendamentos();
-
-}catch(error){
-
-console.error("Erro ao excluir agendamentos antigos:",error);
-
-alert("Não foi possível excluir os agendamentos.");
-
-}finally{
-
-excluindoAgendamentos = false;
-
-}
-
-};
-
-
-// SELEÇÃO DE DATA E HORÁRIOS
-
-document.getElementById("data").addEventListener("change",async function(){
-
-let hoje = dataLocal();
-
-const horaSelect = document.getElementById("hora");
-
-horaSelect.innerHTML = "";
-horaSelect.dataset.hora = "";
-
-// CORREÇÃO DO IPHONE:
-// NÃO VALIDA ENQUANTO O CAMPO DE DATA ESTIVER VAZIO.
-
-if(!this.value){
-return;
-}
-
-if(this.value <= hoje){
-return;
-}
-
-let [ano,mes,dia] = this.value.split("-").map(Number);
-let dataSelecionada = new Date(ano,mes-1,dia);
-let diaSemana = dataSelecionada.getDay();
-
-if(diaSemana === 0 || diaSemana === 1){
-alert("Não atendemos aos domingos e segundas.");
-this.value = "";
-return;
-}
-
-let horarios = [];
-
-if(diaSemana >= 2 && diaSemana <= 5){
-horarios = [
-"09:00","10:00","11:00","12:00",
-"13:00","14:00","15:00","16:00",
-"17:00","18:00","19:00"
+const ADMIN_UID = "tqS4bGtqAiWCJzp2n1SoFaqcLzF3";
+const WHATSAPP_NUMBER = "5519991365137";
+const SERVICES = [
+  ["Corte",40],["Barba",35],["Penteado",20],["Corte + Sobrancelha",45],
+  ["Corte + Barba",60],["Corte e Barba Expressa",50],["Corte + Pigmentação",50],
+  ["Corte + Alisamento",65],["Corte + Luzes",80],["Corte + Progressiva",100],["Corte + Nevou",150]
 ];
-}else if(diaSemana === 6){
-horarios = [
-"09:00","10:00","11:00","12:00",
-"13:00","14:00","15:00","16:00"
-];
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+let selectedService = SERVICES[0], selectedHour = "", allBookings = [], adminMode = false;
+
+function localDate(offset=0){const d=new Date();d.setDate(d.getDate()+offset);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+function money(n){return Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+function safeText(value){return String(value??"");}
+function renderServices(){
+  $("services").replaceChildren();
+  SERVICES.forEach(([name,price],i)=>{
+    const b=document.createElement("button");b.type="button";b.className="service"+(i===0?" selected":"");
+    const title=document.createElement("strong");title.textContent=name;
+    const val=document.createElement("span");val.textContent=money(price);
+    b.append(title,val);b.addEventListener("click",()=>{selectedService=[name,price];document.querySelectorAll(".service").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");});
+    $("services").append(b);
+  });
 }
+renderServices();
+$("data").min=localDate(1);
 
-try{
-
-const querySnapshot = await getDocs(collection(db,"agendamentos"));
-
-let horariosOcupados = [];
-
-querySnapshot.forEach((docSnap)=>{
-
-let a = docSnap.data();
-
-if(a.data === this.value &&
-a.barbeiro === document.getElementById("barbeiro").value){
-
-horariosOcupados.push(a.hora);
-
+function slotsForDate(date){
+  const d=new Date(`${date}T12:00:00`), weekday=d.getDay();
+  if(weekday===0||weekday===1)return [];
+  if(weekday>=2&&weekday<=5)return ["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00"];
+  if(weekday===6)return ["09:00","10:00","11:00","12:00","13:00","14:00","15:00"];
+  return [];
 }
+function dateTimePassed(date,hour){return new Date(`${date}T${hour}:00`).getTime()<=Date.now();}
+async function loadBusySlots(){
+  selectedHour="";$("slots").replaceChildren();
+  const date=$("data").value;if(!date){$("slots").textContent="Selecione uma data para consultar os horários.";return;}
+  if(date<=localDate()){alert("Escolha uma data futura.");$("data").value="";return;}
+  const weekday=new Date(`${date}T12:00:00`).getDay();
+  if(weekday===0||weekday===1){alert("Não atendemos aos domingos e segundas.");$("data").value="";return;}
+  $("slots").textContent="Consultando disponibilidade...";
+  try{
+    const snap=await getDocs(collection(db,"agendamentos"));
+    const busy=new Set(snap.docs.map(x=>x.data()).filter(a=>a.data===date&&a.barbeiro===$("barbeiro").value&&a.status!=="cancelado").map(a=>a.hora));
+    $("slots").replaceChildren();
+    slotsForDate(date).forEach(hour=>{
+      const b=document.createElement("button");b.type="button";b.className="slot";b.textContent=hour;
+      if(busy.has(hour)){b.disabled=true;b.classList.add("busy");b.title="Horário ocupado";}
+      else if(dateTimePassed(date,hour)){b.disabled=true;b.classList.add("busy");b.title="Horário encerrado";}
+      else b.addEventListener("click",()=>{selectedHour=hour;document.querySelectorAll(".slot").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");});
+      $("slots").append(b);
+    });
+    if(!$("slots").children.length)$("slots").textContent="Não há horários disponíveis para esta data.";
+  }catch(e){console.error(e);$("slots").textContent="Não foi possível consultar os horários. Tente novamente.";}
+}
+$("data").addEventListener("change",loadBusySlots);
+$("barbeiro").addEventListener("change",()=>{if($("data").value)loadBusySlots();});
 
+$("bookBtn").addEventListener("click",async()=>{
+  const name=$("nome").value.trim(),date=$("data").value,barber=$("barbeiro").value,hour=selectedHour;
+  if(name.length<2){alert("Informe seu nome.");$("nome").focus();return;}
+  if(!date||!hour){alert("Selecione uma data e um horário disponível.");return;}
+  if(date<=localDate()||dateTimePassed(date,hour)){alert("Esse horário não está mais disponível.");await loadBusySlots();return;}
+  const [service,price]=selectedService,docId=`${date}_${hour.replace(":","-")}_${barber}`;
+  $("bookBtn").disabled=true;$("bookBtn").textContent="RESERVANDO...";
+  try{
+    const ref=doc(db,"agendamentos",docId);
+    const reserved=await runTransaction(db,async tx=>{
+      const existing=await tx.get(ref);
+      if(existing.exists()&&existing.data().status!=="cancelado")return false;
+      tx.set(ref,{nome:name,servico:`${service} - ${money(price)}`,preco:price,barbeiro:barber,data:date,hora,status:"pendente",criadoEm:new Date().toISOString()});
+      return true;
+    });
+    if(!reserved){alert("Esse horário acabou de ser reservado. Escolha outro.");await loadBusySlots();return;}
+    const dateBR=date.split("-").reverse().join("/");
+    const msg=`💈 *STREET BARBER*\n\n✅ *Solicitação de agendamento*\n\n👤 Cliente: ${name}\n✂️ Serviço: ${service}\n💰 Valor: ${money(price)}\n👨 Barbeiro: ${barber}\n📅 Data: ${dateBR}\n⏰ Horário: ${hour}\n\nAté breve!`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
+    alert("Horário reservado! Enviamos os detalhes para o WhatsApp.");
+    $("nome").value="";$("data").value="";$("slots").textContent="Selecione uma data para consultar os horários.";selectedHour="";
+  }catch(e){console.error(e);alert("Não foi possível concluir o agendamento. Verifique sua conexão e tente novamente.");}
+  finally{$("bookBtn").disabled=false;$("bookBtn").textContent="CONFIRMAR AGENDAMENTO PELO WHATSAPP";}
 });
 
-horarios.forEach(h=>{
-
-let btn = document.createElement("button");
-
-btn.textContent = h;
-btn.className = "horario-btn";
-
-if(horariosOcupados.includes(h)){
-
-btn.classList.add("ocupado");
-btn.disabled = true;
-
-}else{
-
-btn.onclick = function(){
-
-horaSelect.dataset.hora = h;
-
-document.querySelectorAll(".horario-btn").forEach(b=>{
-b.style.background = "#222";
+$("adminAccess").addEventListener("click",async()=>{
+  const email=prompt("E-mail do barbeiro:");if(!email)return;
+  const password=prompt("Senha:");if(!password)return;
+  try{const credential=await signInWithEmailAndPassword(auth,email.trim(),password);if(credential.user.uid!==ADMIN_UID){await signOut(auth);alert("Usuário sem autorização.");return;}showAdmin();}
+  catch(e){console.error(e);alert("Não foi possível entrar. Confira o e-mail e a senha.");}
 });
+function showAdmin(){adminMode=true;$("clientView").classList.add("hidden");$("adminView").classList.remove("hidden");loadAdminBookings();}
+$("logoutBtn").addEventListener("click",async()=>{await signOut(auth);adminMode=false;$("adminView").classList.add("hidden");$("clientView").classList.remove("hidden");});
+onAuthStateChanged(auth,user=>{if(user&&user.uid===ADMIN_UID)showAdmin();else if(adminMode){adminMode=false;$("adminView").classList.add("hidden");$("clientView").classList.remove("hidden");}});
 
-btn.style.background = "#ff2b2b";
-
-};
-
+async function loadAdminBookings(){
+  if(!adminMode)return;
+  $("bookingsList").innerHTML='<div class="empty">Atualizando agenda...</div>';
+  try{
+    const snap=await getDocs(query(collection(db,"agendamentos"),orderBy("data","asc")));
+    allBookings=snap.docs.map(d=>({id:d.id,...d.data(),status:d.data().status||"pendente"}));
+    updateStats();renderBookings();
+  }catch(e){console.error(e);$("bookingsList").innerHTML='<div class="empty">Erro ao carregar agenda. Verifique as regras e índices do Firestore.</div>';}
 }
-
-horaSelect.appendChild(btn);
-
-});
-
-}catch(error){
-
-console.error("Erro ao consultar horários:",error);
-alert("Não foi possível carregar os horários. Tente novamente.");
-
+function updateStats(){
+  const today=localDate(),active=allBookings.filter(a=>a.status!=="cancelado");
+  $("statToday").textContent=active.filter(a=>a.data===today).length;
+  $("statPending").textContent=active.filter(a=>a.status==="pendente").length;
+  const done=allBookings.filter(a=>a.status==="concluido");
+  $("statDone").textContent=done.length;
+  $("statRevenue").textContent=money(done.reduce((sum,a)=>sum+Number(a.preco||priceFromService(a.servico)),0));
 }
-
-});
-
-
-// AGENDAR
-
-window.agendar = async function(){
-
-let nome = document.getElementById("nome").value;
-let servico = document.getElementById("servico").value;
-let barbeiro = document.getElementById("barbeiro").value;
-let data = document.getElementById("data").value;
-let hora = document.getElementById("hora").dataset.hora;
-let hoje = dataLocal();
-
-if(!data || data <= hoje){
-alert("Agendamentos apenas para dias futuros.");
-return;
+function priceFromService(s){const m=String(s||"").match(/R\$\s*([\d.,]+)/);return m?Number(m[1].replace(".","").replace(",",".")):0;}
+function renderBookings(){
+  const term=$("searchBookings").value.trim().toLowerCase(),date=$("filterDate").value,status=$("filterStatus").value;
+  const rows=allBookings.filter(a=>(!term||`${a.nome} ${a.servico} ${a.barbeiro}`.toLowerCase().includes(term))&&(!date||a.data===date)&&(status==="todos"||a.status===status));
+  $("bookingsList").replaceChildren();
+  if(!rows.length){$("bookingsList").innerHTML='<div class="empty">Nenhum agendamento encontrado com esses filtros.</div>';return;}
+  rows.forEach(a=>{
+    const card=document.createElement("article");card.className="booking";
+    const head=document.createElement("div");head.className="booking-head";
+    const name=document.createElement("strong");name.textContent=a.nome||"Cliente";
+    const badge=document.createElement("span");badge.className="status "+a.status;badge.textContent=a.status;
+    head.append(name,badge);card.append(head);
+    const details=document.createElement("p");details.textContent=`${a.servico||"Serviço não informado"} • ${a.barbeiro||"Barbeiro"}\n${(a.data||"").split("-").reverse().join("/")} às ${a.hora||"--:--"}`;
+    details.style.whiteSpace="pre-line";card.append(details);
+    const actions=document.createElement("div");actions.className="actions";
+    if(a.status!=="concluido"&&a.status!=="cancelado"){const done=document.createElement("button");done.className="secondary";done.textContent="Marcar concluído";done.addEventListener("click",()=>changeStatus(a.id,"concluido"));actions.append(done);}
+    if(a.status!=="cancelado"){const cancel=document.createElement("button");cancel.className="secondary danger";cancel.textContent="Cancelar";cancel.addEventListener("click",()=>changeStatus(a.id,"cancelado"));actions.append(cancel);}
+    if(a.status==="cancelado"){const restore=document.createElement("button");restore.className="secondary";restore.textContent="Reativar";restore.addEventListener("click",()=>changeStatus(a.id,"pendente"));actions.append(restore);}
+    card.append(actions);$("bookingsList").append(card);
+  });
 }
-
-let [ano,mes,dia] = data.split("-").map(Number);
-let diaSemana = new Date(ano,mes-1,dia).getDay();
-
-if(diaSemana === 0 || diaSemana === 1){
-alert("Não atendemos aos domingos e segundas.");
-return;
+async function changeStatus(id,status){
+  if(!confirm(`Alterar o status deste agendamento para "${status}"?`))return;
+  try{await updateDoc(doc(db,"agendamentos",id),{status,atualizadoEm:new Date().toISOString()});await loadAdminBookings();}
+  catch(e){console.error(e);alert("Não foi possível atualizar o agendamento.");}
 }
-
-let partes = data.split("-");
-let dataFormatada = partes[2] + "/" + partes[1] + "/" + partes[0];
-
-if(!nome || !data || !hora){
-alert("Preencha todos os campos");
-return;
-}
-
-const querySnapshot = await getDocs(collection(db,"agendamentos"));
-
-let ocupado = false;
-
-querySnapshot.forEach((docSnap)=>{
-
-let a = docSnap.data();
-
-if(a.data == data &&
-a.hora == hora &&
-a.barbeiro == barbeiro){
-
-ocupado = true;
-
-}
-
-});
-
-if(ocupado){
-alert("Esse horário já foi agendado!");
-return;
-}
-
-const idHorario = `${data}_${hora.replace(":","-")}_${barbeiro}`;
-
-try{
-
-const reservado = await runTransaction(db,async(transaction)=>{
-
-const referencia = doc(db,"agendamentos",idHorario);
-
-const existente = await transaction.get(referencia);
-
-if(existente.exists()){
-return false;
-}
-
-transaction.set(referencia,{
-nome:nome,
-servico:servico,
-barbeiro:barbeiro,
-data:data,
-hora:hora
-});
-
-return true;
-
-});
-
-if(!reservado){
-alert("Esse horário acabou de ser reservado por outra pessoa!");
-return;
-}
-
-}catch(error){
-
-console.error("Erro ao reservar:",error);
-alert("Não foi possível realizar o agendamento. Tente novamente.");
-return;
-
-}
-
-ultimoAgendamento = `
-💈 *STREET BARBER*
-
-✅ *Agendamento confirmado*
-
-━━━━━━━━━━━━━━
-
-👤 *Cliente:* ${nome}
-✂️ *Serviço:* ${servico}
-👨 *Barbeiro:* ${barbeiro}
-📅 *Data:* ${dataFormatada}
-⏰ *Horário:* ${hora}
-
-━━━━━━━━━━━━━━
-
-Obrigado por agendar conosco!
-`;
-
-limparCampos();
-
-let url = "https://wa.me/" + numeroWhatsapp + "?text=" + encodeURIComponent(ultimoAgendamento);
-
-window.location.href = url;
-
-alert("Agendamento realizado!");
-
-};
-
-
-// CANCELAR AGENDAMENTO
-
-window.remover = async function(id){
-
-if(!modoBarbeiro) return;
-
-if(confirm("Cancelar agendamento?")){
-
-try{
-
-await deleteDoc(doc(db,"agendamentos",id));
-
-mostrarAgendamentos();
-
-}catch(error){
-
-console.error("Erro ao cancelar agendamento:",error);
-alert("Não foi possível cancelar o agendamento.");
-
-}
-
-}
-
-};
-
-
-// LIMPAR CAMPOS
-
-function limparCampos(){
-
-document.getElementById("nome").value = "";
-document.getElementById("data").value = "";
-document.getElementById("hora").innerHTML = "";
-document.getElementById("hora").dataset.hora = "";
-
-}
-
-
-// WHATSAPP
-
-window.enviarWhats = function(){
-
-if(ultimoAgendamento == ""){
-alert("Faça um agendamento primeiro");
-return;
-}
-
-let url = "https://wa.me/" + numeroWhatsapp + "?text=" + encodeURIComponent(ultimoAgendamento);
-
-window.location.href = url;
-
-};
-
-
-// LOGIN BARBEIRO
-
-window.loginBarbeiro = async function(){
-
-let email = prompt("Digite o e-mail do barbeiro");
-
-if(!email) return;
-
-let senha = prompt("Digite a senha do barbeiro");
-
-if(!senha) return;
-
-try{
-
-const usuario = await signInWithEmailAndPassword(auth,email,senha);
-
-if(usuario.user.uid !== "tqS4bGtqAiWCJzp2n1SoFaqcLzF3"){
-
-await signOut(auth);
-alert("Usuário sem autorização!");
-return;
-
-}
-
-modoBarbeiro = true;
-
-document.getElementById("lista").style.display = "block";
-document.getElementById("sairBarbeiro").style.display = "block";
-
-alert("Modo barbeiro ativado!");
-
-mostrarAgendamentos();
-
-}catch(error){
-
-console.error(error);
-alert("E-mail ou senha incorretos!");
-
-}
-
-};
-
-
-// SAIR DO MODO BARBEIRO
-
-window.sairBarbeiro = async function(){
-
-try{
-
-await signOut(auth);
-
-modoBarbeiro = false;
-
-document.getElementById("lista").style.display = "none";
-document.getElementById("lista").innerHTML = "";
-document.getElementById("sairBarbeiro").style.display = "none";
-
-alert("Você saiu do modo barbeiro!");
-
-}catch(error){
-
-console.error(error);
-alert("Erro ao sair do modo barbeiro.");
-
-}
-
-};
-
-
-// ACESSO AO MODO BARBEIRO
-
-window.segredoBarbeiro = function(){
-
-cliquesTitulo++;
-
-if(cliquesTitulo >= 5){
-
-cliquesTitulo = 0;
-window.loginBarbeiro();
-
-}
-
-};
-
+["searchBookings","filterDate","filterStatus"].forEach(id=>$(id).addEventListener(id==="searchBookings"?"input":"change",renderBookings));
 </script>
-
 </body>
 </html>
