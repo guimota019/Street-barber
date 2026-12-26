@@ -188,7 +188,7 @@ function money(n){return Number(n||0).toLocaleString("pt-BR",{style:"currency",c
 function slotsForDate(date){
   const weekday=new Date(`${date}T12:00:00`).getDay();
   if(weekday===0||weekday===1)return [];
-  if(weekday>=2&&weekday<=5)return ["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00"];
+  if(weekday>=2&&weekday<=5)return ["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00"];
   if(weekday===6)return ["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00"];
   return [];
 }
@@ -276,7 +276,7 @@ $("bookBtn").addEventListener("click",async()=>{
   }catch(e){
     if(waWindow)waWindow.close();
     console.error(e);
-    alert("Não foi possível concluir o agendamento. Verifique sua conexão e tente novamente.");
+    alert(`Falha no agendamento: ${e.code || e.name || "erro desconhecido"}\n${e.message || "Sem detalhes adicionais."}`);
   }finally{$("bookBtn").disabled=false;$("bookBtn").textContent="CONFIRMAR AGENDAMENTO PELO WHATSAPP";}
 });
 
