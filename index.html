@@ -32,6 +32,25 @@ h3{font-size:15px;margin:0 0 12px}
 .field{margin-bottom:16px}
 label{display:block;color:#ddd;font-size:13px;margin-bottom:7px}
 input,select{width:100%;min-height:45px;background:#090909;color:white;border:1px solid #383838;border-radius:10px;padding:12px 14px;outline:none}
+/* Campo de data: preserva o seletor nativo do iPhone e evita perda de toque/foco. */
+input[type="date"]{
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:52px;
+  padding:10px 12px;
+  font-size:16px;
+  line-height:1.35;
+  -webkit-appearance:auto;
+  appearance:auto;
+  touch-action:manipulation;
+  color-scheme:light;
+}
+input[type="date"]::-webkit-date-and-time-value{
+  min-height:1.35em;
+  text-align:left;
+}
+
 input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px #d7192025}
 input::placeholder{color:#777}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -102,7 +121,7 @@ footer{text-align:center;color:#666;font-size:11px;margin-top:26px}
     </div>
     <div class="grid2">
       <div class="field"><label for="barbeiro">Barbeiro</label><select id="barbeiro"><option value="Matheus">Matheus</option></select></div>
-      <div class="field"><label for="data">Data</label><input id="data" type="date"></div>
+      <div class="field"><label for="data">Data</label><input id="data" type="date" autocomplete="off" aria-label="Escolha a data do agendamento"></div>
     </div>
     <div class="field">
       <label>Horários disponíveis</label>
